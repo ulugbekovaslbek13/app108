@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Snippet Manager</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+
+textarea {
+  width: 300px;
+  height: 100px;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #38bdf8;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.card {
+  background: #1e293b;
+  width: 320px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+code {
+  display: block;
+  background: #0f172a;
+  padding: 5px;
+  margin-top: 5px;
+  border-radius: 5px;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧩 Snippet Manager</h1>
+
+<textarea id="code" placeholder="Code yozing..."></textarea>
+<br>
+<button onclick="add()">Save Snippet</button>
+
+<div id="list"></div>
+
+<script>
+let snippets = JSON.parse(localStorage.getItem("snippets")) || [];
+
+function save() {
+  localStorage.setItem("snippets", JSON.stringify(snippets));
+}
+
+function add() {
+  const code = document.getElementById("code").value;
+  if (!code) return;
+
+  snippets.push({ code });
+
+  save();
+  render();
+
+  document.getElementById("code").value = "";
+}
+
+function del(i) {
+  snippets.splice(i, 1);
+  save();
+  render();
+}
+
+function copy(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  snippets.forEach((s, i) => {
+    list.innerHTML += `
+      <div class="card">
+        <code>${s.code}</code>
+        <button onclick="copy(\`${s.code}\`)">Copy</button>
+        <button onclick="del(${i})">Delete</button>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
